@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Свадебный Вестник — Данила & Александра</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bg: #FAF9F6;
+            --color-paper: #F5F4F0;
+            --color-olive: #6B7F3F;
+            --color-olive-light: #8A9B5C;
+            --color-burgundy: #7B1F3C;
+            --color-burgundy-dark: #5A1629;
+            --color-text: #2C2C2C;
+            --color-text-light: #5A5A5A;
+            --font-gothic: 'UnifrakturMaguntia', cursive;
+            --font-serif: 'Playfair Display', serif;
+            --font-body: 'Cormorant Garamond', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"),
+                linear-gradient(to bottom, rgba(107,127,63,0.03) 1px, transparent 1px);
+            background-size: 200px 200px, 100% 24px;
+        }
+
+        /* Paper texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.4;
+            background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23fff' surfaceScale='2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='0.5'/%3E%3C/svg%3E");
+            mix-blend-mode: multiply;
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 249, 246, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 2px solid var(--color-olive);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding: 0 1rem;
+        }
+
+        nav a {
+            font-family: var(--font-serif);
+            text-decoration: none;
+            color: var(--color-burgundy);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-olive);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Newspaper divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 3rem auto;
+            max-width: 600px;
+            padding: 0 2rem;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: var(--color-olive);
+            opacity: 0.6;
+        }
+
+        .divider-ornament {
+            color: var(--color-olive);
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+
+        /* Sections */
+        section {
+            position: relative;
+            padding: 4rem 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Hero / Cover */
+        #cover {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 1.5rem 4rem;
+            border-bottom: 3px double var(--color-olive);
+            position: relative;
+        }
+
+        .newspaper-title {
+            font-family: var(--font-gothic);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--color-burgundy);
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .newspaper-motto {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+        }
+
+        .couple-names {
+            font-family: var(--font-gothic);
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: var(--color-burgundy);
+            margin: 1.5rem 0;
+        }
+
+        .ampersand {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.7em;
+            color: var(--color-olive);
+        }
+
+        .wedding-date {
+            font-family: var(--font-serif);
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--color-text);
+            letter-spacing: 0.15em;
+            margin-top: 1rem;
+            padding: 0.5rem 2rem;
+            border-top: 1px solid var(--color-olive);
+            border-bottom: 1px solid var(--color-olive);
+            display: inline-block;
+        }
+
+        .cover-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .cover-img {
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            border: 1px solid var(--color-olive);
+            padding: 4px;
+            background: white;
+            filter: sepia(0.1) contrast(0.95);
+            transition: transform 0.4s ease, filter 0.4s ease;
+            width: 100%;
+        }
+
+        .cover-img:hover {
+            transform: translateY(-5px);
+            filter: sepia(0) contrast(1);
+        }
+
+        .cover-img:nth-child(2) {
+            transform: translateY(-20px);
+        }
+
+        .cover-img:nth-child(2):hover {
+            transform: translateY(-25px);
+        }
+
+        /* Section headers */
+        h2 {
+            font-family: var(--font-gothic);
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--color-burgundy);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--color-burgundy);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            text-align: center;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Address / Location */
+        .location-card {
+            background: var(--color-paper);
+            border: 1px solid var(--color-olive);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .location-card::before {
+            content: '◆';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-bg);
+            padding: 0 1rem;
+            color: var(--color-olive);
+            font-size: 1.2rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border: 1px solid var(--color-olive);
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            background: #e8e6e1;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(0.3) sepia(0.2);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--color-olive), transparent);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 1.5rem;
+            background: var(--color-paper);
+            border: 1px solid var(--color-olive);
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 0;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--color-burgundy);
+            border: 3px solid var(--color-bg);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 0 2px var(--color-olive);
+        }
+
+        .time {
+            font-family: var(--font-gothic);
+            font-size: 1.5rem;
+            color: var(--color-burgundy);
+            margin-bottom: 0.5rem;
+        }
+
+        .event {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Dress Code */
+        .dresscode-section {
+            background: rgba(107, 127, 63, 0.05);
+            padding: 3rem 1.5rem;
+            margin: 2rem -1.5rem;
+            border-top: 1px solid var(--color-olive);
+            border-bottom: 1px solid var(--color-olive);
+        }
+
+        .slider-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .slider-label {
+            font-family: var(--font-gothic);
+            font-size: 2rem;
+            text-align: center;
+            color: var(--color-burgundy);
+            margin-bottom: 1rem;
+        }
+
+        .slider {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--color-olive);
+            background: var(--color-paper);
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .slide img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 1px solid var(--color-olive);
+            filter: sepia(0.15);
+        }
+
+        .slide p {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--color-text-light);
+            font-style: italic;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .slider-btn {
+            background: none;
+            border: 1px solid var(--color-olive);
+            color: var(--color-burgundy);
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-btn:hover {
+            background: var(--color-olive);
+            color: white;
+        }
+
+        .palette {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .color-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--color-olive);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .color-circle:hover {
+            transform: scale(1.15);
+        }
+
+        .color-circle::after {
+            content: attr(data-color);
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            font-family: var(--font-serif);
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .color-circle:hover::after {
+            opacity: 1;
+        }
+
+        /* Timer */
+        .timer-section {
+            background: linear-gradient(to bottom, var(--color-paper), var(--color-bg));
+            border: 2px solid var(--color-olive);
+            padding: 3rem 2rem;
+            margin: 3rem auto;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+        }
+
+        .timer-section::before,
+        .timer-section::after {
+            content: '❧';
+            position: absolute;
+            color: var(--color-olive);
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .timer-section::before {
+            top: 10px;
+            left: 15px;
+        }
+
+        .timer-section::after {
+            bottom: 10px;
+            right: 15px;
+            transform: rotate(180deg);
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .timer-unit {
+            text-align: center;
+            padding: 1rem;
+            border: 1px solid var(--color-olive);
+            background: rgba(255,255,255,0.5);
+        }
+
+        .timer-number {
+            font-family: var(--font-gothic);
+            font-size: 2.5rem;
+            color: var(--color-burgundy);
+            line-height: 1;
+        }
+
+        .timer-label {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Wishes */
+        .wishes-text {
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 2;
+            padding: 2rem;
+            border-left: 3px solid var(--color-olive);
+            border-right: 3px solid var(--color-olive);
+            background: rgba(107, 127, 63, 0.03);
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+
+        /* Contacts */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 1.5rem;
+            border: 1px solid var(--color-olive);
+            background: var(--color-paper);
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(107, 127, 63, 0.15);
+        }
+
+        .contact-name {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--color-burgundy);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-role {
+            font-size: 0.95rem;
+            color: var(--color-olive);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .contact-phone {
+            font-size: 1.1rem;
+            color: var(--color-text);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--color-olive);
+            transition: border-color 0.3s;
+        }
+
+        .contact-phone:hover {
+            border-bottom-style: solid;
+            color: var(--color-burgundy);
+        }
+
+        /* RSVP Form */
+        .rsvp-form {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            border: 2px solid var(--color-olive);
+            background: var(--color-paper);
+            position: relative;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-family: var(--font-serif);
+            color: var(--color-burgundy);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--color-olive);
+            background: var(--color-bg);
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            color: var(--color-text);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-burgundy);
+            box-shadow: 0 0 0 3px rgba(123, 31, 60, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-family: var(--font-body);
+            color: var(--color-text);
+            font-size: 1.05rem;
+        }
+
+        input[type="radio"] {
+            accent-color: var(--color-burgundy);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        input[type="checkbox"] {
+            accent-color: var(--color-burgundy);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-burgundy);
+            color: white;
+            border: none;
+            font-family: var(--font-gothic);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--color-burgundy-dark);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Chat Section */
+        .chat-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: var(--color-olive);
+            color: white;
+            text-decoration: none;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            transition: all 0.3s;
+            border: 2px solid var(--color-olive);
+        }
+
+        .chat-link:hover {
+            background: transparent;
+            color: var(--color-olive);
+        }
+
+        /* Music Player Button */
+        .music-player {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1001;
+            background: var(--color-burgundy);
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border: 2px solid var(--color-olive);
+        }
+        .music-player:hover {
+            transform: scale(1.05);
+            background: var(--color-burgundy-dark);
+        }
+        .music-player svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+        .music-player.playing svg {
+            animation: pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.7; transform: scale(1);}
+            100% { opacity: 1; transform: scale(1.05);}
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            border-top: 3px double var(--color-olive);
+            margin-top: 4rem;
+        }
+
+        .footer-ornament {
+            font-size: 2rem;
+            color: var(--color-olive);
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 640px) {
+            nav ul {
+                gap: 0.8rem;
+                font-size: 0.75rem;
+            }
+
+            .cover-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .cover-img:nth-child(2) {
+                transform: none;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                justify-content: flex-start;
+            }
+
+            .timeline-content {
+                width: calc(100% - 50px);
+                margin-left: 40px !important;
+                margin-right: 0 !important;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .timer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            .music-player {
+                bottom: 15px;
+                right: 15px;
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        .drop-cap::first-letter {
+            font-family: var(--font-gothic);
+            font-size: 3.5rem;
+            float: left;
+            line-height: 0.8;
+            padding-right: 0.5rem;
+            color: var(--color-burgundy);
+        }
+
+        .centered-block {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .ornament-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            color: var(--color-olive);
+        }
+
+        .ornament-line::before,
+        .ornament-line::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--color-olive);
+            max-width: 100px;
+            opacity: 0.5;
+        }
+
+        .success-message {
+            display: none;
+            padding: 2rem;
+            background: rgba(107, 127, 63, 0.1);
+            border: 1px solid var(--color-olive);
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <ul>
+            <li><a href="#cover">Обложка</a></li>
+            <li><a href="#greeting">Приветствие</a></li>
+            <li><a href="#location">Место</a></li>
+            <li><a href="#timeline">Тайминг</a></li>
+            <li><a href="#dresscode">Дресс-код</a></li>
+            <li><a href="#timer">Таймер</a></li>
+            <li><a href="#wishes">Пожелания</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+            <li><a href="#rsvp">RSVP</a></li>
+        </ul>
+    </nav>
+
+    <!-- Music Player + Audio -->
+    <div class="music-player" id="musicToggle">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </div>
+    <audio id="bgAudio" loop preload="auto">
+        <!-- Romantic instrumental track (public domain / free to use example) -->
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- 1. COVER -->
+    <section id="cover">
+        <div class="fade-in visible">
+            <div class="newspaper-motto">Специальный выпуск</div>
+            <h1 class="newspaper-title">Свадебный Вестник</h1>
+            <div class="ornament-line">✦ ❦ ✦</div>
+            
+            <div class="couple-names">
+                Данила <span class="ampersand">&</span> Александра
+            </div>
+            
+            <div class="wedding-date">
+                15 АВГУСТА 2026 ГОДА
+            </div>
+            
+            <div class="cover-gallery">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=500&fit=crop" alt="Свадебное фото 1" class="cover-img">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&h=500&fit=crop" alt="Свадебное фото 2" class="cover-img">
+                <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=400&h=500&fit=crop" alt="Свадебное фото 3" class="cover-img">
+            </div>
+        </div>
+    </section>
+
+    <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-ornament">❦</div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- 2. GREETING -->
+    <section id="greeting">
+        <div class="fade-in">
+            <h2>Дорогие гости</h2>
+            <div class="centered-block">
+                <p class="drop-cap">
+                    Сердечно приглашаем вас разделить с нами один из самых важных и счастливых дней в нашей жизни — день нашей свадьбы! Мы очень хотим, чтобы рядом с нами в этот момент были самые близкие и дорогие нам люди. Ваше присутствие сделает наш праздник по-настоящему незабываемым.
+                </p>
+                <p>
+                    Проведите этот волшебный день вместе с нами, наполненный любовью, радостью и теплом общения.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-ornament">❦</div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- 3. LOCATION -->
+    <section id="location">
+        <div class="fade-in">
+            <h2>Место проведения</h2>
+            
+            <div class="location-card">
+                <h3>Усадьба «Лесная Поляна»</h3>
+                <p style="font-size: 1rem; margin-bottom: 1.5rem;">
+                    Московская область, Одинцовский район,<br>
+                    деревня Ромашково, ул. Лесная, 12
+                </p>
+                
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2246.9795247041576!2d37.3173!3d55.7261!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTXCsDQzJzM0LjAiTiAzN8KwMTknMDIuMyJF!5e0!3m2!1sru!2sru!4v1620000000000!5m2!1sru!2sru" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+                
+                <p style="font-size: 1rem;">
+                    <strong>Сбор гостей:</strong> 15:30<br>
+                    <strong>Торжественная регистрация:</strong> 16:00<br>
+                    <em>На территории усадьбы предусмотрена охраняемая парковка.</em>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-ornament">❦</div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- 4. TIMELINE -->
+    <section id="timeline">
+        <div class="fade-in">
+            <h2>Программа дня</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="time">15:30</div>
+                        <div class="event">Сбор гостей</div>
+                        <p style="font-size: 0.95rem; margin: 0.5rem 0 0;">Welcome-зона с лимонадом и канапе</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="time">16:00</div>
+                        <div class="event">Церемония</div>
+                        <p style="font-size: 0.95rem; margin: 0.5rem 0 0;">Выездная регистрация в саду усадьбы</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="time">17:00</div>
+                        <div class="event">Банкет</div>
+                        <p style="font-size: 0.95rem; margin: 0.5rem 0 0;">Праздничный ужин, тосты, первый танец</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="time">20:00</div>
+                        <div class="event">Торт и танцы</div>
+                        <p style="font-size: 0.95rem; margin: 0.5rem 0 0;">Давайте зажжем танцпол вместе!</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="time">22:00</div>
+                        <div class="event">Фейерверк</div>
+                        <p style="font-size: 0.95rem; margin: 0.5rem 0 0;">Финал вечера под звёздами</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. DRESS CODE -->
+    <section id="dresscode" class="dresscode-section">
+        <div class="fade-in">
+            <h2>Дресс-код</h2>
+            <p>Просим поддержать стиль нашего праздника и выбрать наряды в предложенной палитре:</p>
+            
+            <div class="palette">
+                <div class="color-circle" style="background: #2C2C2C;" data-color="Графит" title="Графит"></div>
+                <div class="color-circle" style="background: #7B1F3C;" data-color="Бордо" title="Бордо"></div>
+                <div class="color-circle" style="background: #6B7F3F;" data-color="Оливковый" title="Оливковый"></div>
+                <div class="color-circle" style="background: #D4C4A8;" data-color="Песочный" title="Песочный"></div>
+                <div class="color-circle" style="background: #F5F4F0; border-color: #ccc;" data-color="Молочный" title="Молочный"></div>
+            </div>
+
+            <div class="slider-container">
+                <div class="slider-label">Девушки</div>
+                <div class="slider" id="sliderWomen">
+                    <div class="slider-track">
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&h=600&fit=crop" alt="Вечернее платье">
+                            <p>Элегантные вечерние платья миди или макси</p>
+                        </div>
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500&h=600&fit=crop" alt="Коктейльное платье">
+                            <p>Коктейльные платья в насыщенных оттенках</p>
+                        </div>
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?w=500&h=600&fit=crop" alt="Костюм">
+                            <p>Брючные костюмы премиальных тканей</p>
+                        </div>
+                    </div>
+                    <div class="slider-nav">
+                        <button class="slider-btn" onclick="moveSlider('sliderWomen', -1)">←</button>
+                        <span style="font-family: var(--font-serif); color: var(--color-text-light);">листайте</span>
+                        <button class="slider-btn" onclick="moveSlider('sliderWomen', 1)">→</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-container">
+                <div class="slider-label">Мужчины</div>
+                <div class="slider" id="sliderMen">
+                    <div class="slider-track">
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&h=600&fit=crop" alt="Костюм">
+                            <p>Классические костюмы тёмных оттенков</p>
+                        </div>
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&h=600&fit=crop" alt="Смокинг">
+                            <p>Смокинг или костюм в деловом стиле</p>
+                        </div>
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1620012253295-c15cc3f7d75c?w=500&h=600&fit=crop" alt="Пиджак">
+                            <p>Пиджак с брюками чинос в оливковой гамме</p>
+                        </div>
+                    </div>
+                    <div class="slider-nav">
+                        <button class="slider-btn" onclick="moveSlider('sliderMen', -1)">←</button>
+                        <span style="font-family: var(--font-serif); color: var(--color-text-light);">листайте</span>
+                        <button class="slider-btn" onclick="moveSlider('sliderMen', 1)">→</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TIMER -->
+    <section id="timer">
+        <div class="fade-in">
+            <h2>До свадьбы осталось</h2>
+            
+            <div class="timer-section">
+                <div class="timer-grid" id="countdown">
+                    <div class="timer-unit">
+                        <div class="timer-number" id="days">00</div>
+                        <div class="timer-label">Дней</div>
+                    </div>
+                    <div class="timer-unit">
+                        <div class="timer-number" id="hours">00</div>
+                        <div class="timer-label">Часов</div>
+                    </div>
+                    <div class="timer-unit">
+                        <div class="timer-number" id="minutes">00</div>
+                        <div class="timer-label">Минут</div>
+                    </div>
+                    <div class="timer-unit">
+                        <div class="timer-number" id="seconds">00</div>
+                        <div class="timer-label">Секунд</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-ornament">❦</div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- 7. WISHES -->
+    <section id="wishes">
+        <div class="fade-in">
+            <h2>Пожелания</h2>
+            
+            <div class="wishes-text">
+                <p>
+                    Будем очень признательны, если Вы воздержитесь от криков «Горько!». Ведь поцелуй — это знак выражения чувств, и он не может быть по заказу.
+                </p>
+                <p style="margin-top: 1.5rem;">
+                    Вместо цветов мы будем рады бутылочке хорошего вина или книге для нашей семейной библиотеки.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-ornament">❦</div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- 8. CONTACTS -->
+    <section id="contacts">
+        <div class="fade-in">
+            <h2>Контакты организаторов</h2>
+            <p>По всем вопросам, связанным с организацией и трансфером:</p>
+            
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-name">Анна Волкова</div>
+                    <div class="contact-role">Свадебный координатор</div>
+                    <a href="tel:+79031234567" class="contact-phone">+7 (903) 123-45-67</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-name">Максим Орлов</div>
+                    <div class="contact-role">Ответственный за трансфер</div>
+                    <a href="tel:+79039876543" class="contact-phone">+7 (903) 987-65-43</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-ornament">❦</div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp">
+        <div class="fade-in">
+            <h2>Анкета гостя</h2>
+            <p>Пожалуйста, подтвердите ваше присутствие до 1 июля 2026 года:</p>
+            
+            <form class="rsvp-form" id="rsvpForm">
+                <div class="form-group">
+                    <label for="fullname">Фамилия и Имя</label>
+                    <input type="text" id="fullname" name="fullname" required placeholder="Иванов Иван">
+                </div>
+                
+                <div class="form-group">
+                    <label>Будете ли присутствовать?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="yes" required>
+                            С удовольствием приду
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="no" required>
+                            К сожалению, не смогу
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group" id="alcoholGroup" style="display: none;">
+                    <label>Предпочтения по напиткам:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"><input type="checkbox" name="alcohol" value="wine"> Красное вино</label>
+                        <label class="checkbox-label"><input type="checkbox" name="alcohol" value="white_wine"> Белое вино</label>
+                        <label class="checkbox-label"><input type="checkbox" name="alcohol" value="whiskey"> Виски/Коньяк</label>
+                        <label class="checkbox-label"><input type="checkbox" name="alcohol" value="vodka"> Водка</label>
+                        <label class="checkbox-label"><input type="checkbox" name="alcohol" value="champagne"> Шампанское</label>
+                        <label class="checkbox-label"><input type="checkbox" name="alcohol" value="none"> Не пью алкоголь</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="diet">Особенности питания (аллергии, вегетарианство)</label>
+                    <textarea id="diet" name="diet" rows="3" placeholder="Укажите, если есть особые предпочтения..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Подтвердить присутствие</button>
+                
+                <div class="success-message" id="successMessage">
+                    <h3 style="color: var(--color-olive); margin-bottom: 0.5rem;">Спасибо!</h3>
+                    <p>Ваш ответ успешно отправлен. Ждём встречи на нашей свадьбе!</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-ornament">❦</div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- 10. CHAT -->
+    <section id="chat">
+        <div class="fade-in" style="text-align: center;">
+            <h2>Чат гостей</h2>
+            <p>Вступайте в наш чат, чтобы быть в курсе всех новостей и деталей праздника:</p>
+            
+            <div style="margin-top: 2rem;">
+                <a href="https://t.me/+wedding_chat_link" target="_blank" class="chat-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    Перейти в Telegram-чат
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-ornament">❦</div>
+        <p style="font-family: var(--font-gothic); font-size: 1.5rem; color: var(--color-burgundy);">
+            Данила & Александра
+        </p>
+        <p style="font-size: 0.9rem; color: var(--color-text-light); margin-top: 0.5rem;">
+            15 августа 2026 года
+        </p>
+    </footer>
+
+    <script>
+        // Music toggle
+        const musicBtn = document.getElementById('musicToggle');
+        const bgAudio = document.getElementById('bgAudio');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgAudio.pause();
+                musicBtn.classList.remove('playing');
+                musicBtn.style.opacity = '0.7';
+            } else {
+                bgAudio.play().catch(e => console.log('Audio play failed:', e));
+                musicBtn.classList.add('playing');
+                musicBtn.style.opacity = '1';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Intersection Observer
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, observerOptions);
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Sliders
+        const sliders = { sliderWomen: 0, sliderMen: 0 };
+        window.moveSlider = function(sliderId, direction) {
+            const slider = document.getElementById(sliderId);
+            const track = slider.querySelector('.slider-track');
+            const slides = track.querySelectorAll('.slide');
+            const total = slides.length;
+            sliders[sliderId] = (sliders[sliderId] + direction + total) % total;
+            track.style.transform = `translateX(-${sliders[sliderId] * 100}%)`;
+        };
+        setInterval(() => moveSlider('sliderWomen', 1), 6000);
+        setInterval(() => moveSlider('sliderMen', 1), 7000);
+
+        // Countdown
+        const weddingDate = new Date('2026-08-15T16:00:00').getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const dist = weddingDate - now;
+            if (dist < 0) return;
+            document.getElementById('days').textContent = String(Math.floor(dist / (1000*60*60*24))).padStart(2,'0');
+            document.getElementById('hours').textContent = String(Math.floor((dist % (1000*60*60*24)) / (1000*60*60))).padStart(2,'0');
+            document.getElementById('minutes').textContent = String(Math.floor((dist % (1000*60*60)) / (1000*60))).padStart(2,'0');
+            document.getElementById('seconds').textContent = String(Math.floor((dist % (1000*60)) / 1000)).padStart(2,'0');
+        }
+        setInterval(updateCountdown, 1000); updateCountdown();
+
+        // RSVP logic
+        const rsvpForm = document.getElementById('rsvpForm');
+        const alcoholGroup = document.getElementById('alcoholGroup');
+        const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+        const successMsg = document.getElementById('successMessage');
+        attendanceRadios.forEach(radio => {
+            radio.addEventListener('change', (e) => { alcoholGroup.style.display = e.target.value === 'yes' ? 'block' : 'none'; });
+        });
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = rsvpForm.querySelector('.submit-btn');
+            btn.textContent = 'Отправлено!';
+            btn.style.background = 'var(--color-olive)';
+            setTimeout(() => {
+                successMsg.classList.add('show');
+                rsvpForm.reset();
+                alcoholGroup.style.display = 'none';
+                btn.textContent = 'Подтвердить присутствие';
+                btn.style.background = 'var(--color-burgundy)';
+                setTimeout(() => successMsg.classList.remove('show'), 4000);
+            }, 800);
+        });
+
+        // Smooth scroll + navbar shadow
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+            });
+        });
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').style.boxShadow = window.pageYOffset > 100 ? '0 2px 10px rgba(0,0,0,0.1)' : 'none';
+        });
+    </script>
+</body>
+</html>
